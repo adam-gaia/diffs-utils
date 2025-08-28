@@ -8,7 +8,7 @@ use std::time::Duration;
 use std::{
     fs,
     io::Read,
-    io::{Write, stdout},
+    io::Write,
     os::unix::process::ExitStatusExt,
     path::{Path, PathBuf},
     process::{ExitStatus, Stdio},
@@ -17,7 +17,7 @@ use wait_timeout::ChildExt;
 
 use anyhow::{Result, anyhow, bail};
 use clap::Parser;
-use log::{debug, error, info, warn};
+use log::{debug, error, warn};
 use std::process::Command;
 
 mod args;
