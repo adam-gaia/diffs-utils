@@ -130,12 +130,12 @@ fn run_cmd(
             // still join readers so we get whatever was produced. TODO: do we care?
             let stdout = String::from_utf8(t_out.join().unwrap()).map_err(RunErr::Utf8Out)?;
             let stderr = String::from_utf8(t_err.join().unwrap()).map_err(RunErr::Utf8Err)?;
-            let output = Output {
+
+            Output {
                 code: ExitStatus::from_raw(9 << 8), // "killed" synthetic status (Unix-y)
                 stdout,
                 stderr,
-            };
-            output
+            }
         }
     };
     Ok(output)
@@ -374,7 +374,7 @@ impl Test {
         // Save the toml without the streams
         let path = &self.path.join(SNAPSHOT_FILE_NAME);
         let contents = toml::to_string(&test)?;
-        let mut f = File::create(&path)?;
+        let mut f = File::create(path)?;
         write!(f, "{contents}")?;
 
         Ok(())
@@ -489,11 +489,10 @@ where
         input
     };
 
-    let output = output.replace("\n", "[NEWLINE]");
-    output
+    output.replace("\n", "[NEWLINE]")
 }
 
-fn foo<T>(s: &mut String, name: &str, old: Option<T>, new: Option<T>, newline: bool) -> ()
+fn foo<T>(s: &mut String, name: &str, old: Option<T>, new: Option<T>, newline: bool)
 where
     T: Eq + PartialEq + Display,
 {
@@ -521,7 +520,7 @@ where
     }
 
     if newline {
-        s.push_str("\n")
+        s.push('\n')
     }
 }
 
@@ -651,7 +650,7 @@ fn discover_snapshots() -> Result<PathBuf> {
 }
 
 fn write_contents(path: &Path, contents: &str) -> Result<()> {
-    let mut f = File::create(&path)?;
+    let mut f = File::create(path)?;
     write!(f, "{contents}")?;
     Ok(())
 }
@@ -729,7 +728,7 @@ fn import(
     let command_name = &parts[0];
     let args = if parts.len() > 1 { &parts[1..] } else { &[] };
 
-    let Ok(exec) = which::which(&command_name) else {
+    let Ok(exec) = which::which(command_name) else {
         bail!("Command '{command_name}' not found");
     };
     let output = run_cmd(&exec, args, None, None)?;
@@ -785,7 +784,7 @@ fn main() -> Result<()> {
                 Some(name) => name,
                 None => name,
             };
-            println!("Updated snapshot '{}'", name);
+            println!("Updated snapshot '{name}'");
             println!("{diff}");
         }
         args::Command::Run {

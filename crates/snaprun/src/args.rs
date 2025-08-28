@@ -65,7 +65,7 @@ pub struct Cli {
 
 impl Cli {
     pub fn command(&self) -> Command {
-        self.command.clone().unwrap_or_else(|| Command::Run {
+        self.command.clone().unwrap_or(Command::Run {
             fail_fast: false,
             snapshots: None,
         })
