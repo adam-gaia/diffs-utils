@@ -202,7 +202,7 @@ impl std::error::Error for FailureReason {}
 #[derive(Debug)]
 enum TestStatus {
     Pass,
-    Skip,
+    //Skip,
     Fail { reason: FailureReason },
 }
 
@@ -633,9 +633,9 @@ fn display_results(results: &[TestResult]) {
             TestStatus::Pass => {
                 println!("[PASS] {name}");
             }
-            TestStatus::Skip => {
-                println!("[SKIP] {name}");
-            }
+            //TestStatus::Skip => {
+            //    println!("[SKIP] {name}");
+            //}
             TestStatus::Fail { reason } => {
                 println!("[FAIL] {name}");
                 // TODO: display diffs
