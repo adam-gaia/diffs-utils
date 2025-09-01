@@ -278,7 +278,7 @@ fn run_test(test: &Test) -> Result<(), FailureReason> {
     }
 }
 
-fn run(tests: &[Test], fail_fast: bool) -> Vec<TestResult> {
+fn run(tests: &[Test], fail_fast: bool) -> Vec<TestResult<'_>> {
     let mut results = Vec::new();
     for test in tests {
         match run_test(test) {
