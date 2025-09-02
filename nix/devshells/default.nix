@@ -33,6 +33,7 @@ in
         cargo-dist
         cargo-tarpaulin
         cargo-deny
+        cargo-llvm-cov
         just
         bacon
         oranda
