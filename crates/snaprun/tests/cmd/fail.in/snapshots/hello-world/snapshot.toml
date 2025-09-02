@@ -1,2 +1,2 @@
-command = "./bin/hello-world"
+command = "hello-world"
 code = 1

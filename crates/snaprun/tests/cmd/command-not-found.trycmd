@@ -1,5 +1,6 @@
 ```console
-$ snap-run ./snapshots
-[FAIL]
-    command 'hello-world' not found
+$ snaprun run ./snapshots
+[FAIL] hello-world
+  command '/does/not/exist' not found
+
 ```

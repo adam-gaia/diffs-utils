@@ -11,7 +11,9 @@
     treefmt-module = treefmt-module-builder pkgs (import treefmtPath);
     treefmt-bin = treefmt-module.wrapper;
     treefmt-programs = lib.attrValues treefmt-module.programs;
-  in {inherit treefmt-bin treefmt-programs;};
+  in {
+    inherit treefmt-bin treefmt-programs;
+  };
 
   mkCrateBuilder = pkgs: let
     inherit (pkgs) lib;
@@ -28,6 +30,12 @@
         (lib.fileset.fileFilter (file: file.hasExt "md") unfilteredRoot)
         # Test files (for trycmd)
         (lib.fileset.maybeMissing (unfilteredRoot + "/tests"))
+        # Test files specific to snaprun (for trycmd)
+        (lib.fileset.maybeMissing (unfilteredRoot + "/crates/snaprun/README.in"))
+        (lib.fileset.maybeMissing (unfilteredRoot + "/crates/snaprun/README.out"))
+        # TODO: need a function to get each crate in a workspace, then we can add <crate>/tests all at once
+        (lib.fileset.maybeMissing (unfilteredRoot + "/crates/snaprun/tests"))
+        (lib.fileset.maybeMissing (unfilteredRoot + "/crates/different/tests"))
       ];
     };
 
@@ -53,7 +61,13 @@
     # all of that work (e.g. via cachix) when running in CI
     cargoArtifacts = craneLib.buildDepsOnly commonArgs;
   in {
-    inherit src lib craneLib commonArgs cargoArtifacts;
+    inherit
+      src
+      lib
+      craneLib
+      commonArgs
+      cargoArtifacts
+      ;
   };
 in {
   inherit mkCrateBuilder mkTreefmt;
