@@ -1,0 +1,4 @@
+bin.name = "checklints"
+args = ["--no-user-checklists", "--clear-cache"]
+status.code = 1
+env = { "RUST_LOG" = "debug" }

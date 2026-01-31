@@ -1,0 +1,2 @@
+bin.name = "checklints"
+args = ["--no-user-checklists", "--no-cache"]

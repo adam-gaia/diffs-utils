@@ -1,0 +1,7 @@
+> Checklist 'rust'
+  [PASS] README should follow the standard format - took [..]
+  [PASS] Cargo lockfile should exist - took [..]
+  [PASS] Directory src: must exist, must contain ["main.rs"] - took [..]
+
+Summary:
+Passed: 3, failed: 0, skipped: 0 (total: 3) in [..]
