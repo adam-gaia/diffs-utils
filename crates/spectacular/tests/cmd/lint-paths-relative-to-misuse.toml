@@ -1,0 +1,3 @@
+bin.name = "specs"
+args = ["lint", "tests/fixtures/paths-relative-to-misuse/misuse.yaml"]
+status.code = 1

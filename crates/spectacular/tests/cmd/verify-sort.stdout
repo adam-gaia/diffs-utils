@@ -1,0 +1,24 @@
+# TODO: report name
+
+## SORT
+- [PASS] SORT-001
+  Sort alphabetically
+- [PASS] SORT-002
+  Sort reverse with -r
+- [PASS] SORT-003
+  Sort numerically with -n
+- [PASS] SORT-004
+  Sort unique with -u removes duplicates
+- [PASS] SORT-005
+  Sort numeric reverse
+- [PASS] SORT-006
+  Sort single line is unchanged
+- [PASS] SORT-007
+  Sort empty input produces empty output
+- [PASS] SORT-008
+  Sort by second field with -k2
+Section summary: passed: 8, skipped: 0, failed: 0 (8 total)
+
+## Summary
+Passed: 8, Skipped: 0, Failed: 0 (8 total)
+

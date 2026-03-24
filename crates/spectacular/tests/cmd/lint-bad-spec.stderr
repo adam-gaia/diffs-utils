@@ -1,0 +1,2 @@
+Lint error in tests/fixtures/bad-spec.yaml:
+spec 'Missing cmd' has no cmd (not provided at file or spec level)

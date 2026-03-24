@@ -21,6 +21,10 @@ impl EnvVars {
         )
     }
 
+    pub fn from_map(map: HashMap<String, String>) -> Self {
+        Self(map)
+    }
+
     pub fn inner_iter<'a>(&'a self) -> impl Iterator<Item = (&'a String, &'a String)> {
         self.0.iter()
     }

@@ -1,0 +1,2 @@
+Lint error in tests/fixtures/paths-relative-to-misuse/misuse.yaml:
+loading stdout_file "tests/fixtures/paths-relative-to-misuse/data/expected-cat.txt": No such file or directory (os error 2)

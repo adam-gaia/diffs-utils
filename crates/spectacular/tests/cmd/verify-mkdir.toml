@@ -1,0 +1,2 @@
+bin.name = "specs"
+args = ["verify", "tests/fixtures/mkdir/mkdir.yaml"]

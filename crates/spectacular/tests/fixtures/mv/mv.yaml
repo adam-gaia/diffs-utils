@@ -1,0 +1,40 @@
+prefix: "MV"
+input:
+  cmd: "mv"
+  cwd: "files"
+specs:
+  - name: Rename file is silent on success
+    input:
+      args: ["original.txt", "renamed.txt"]
+    expect:
+      stdout: ""
+      stderr: ""
+      exit: 0
+  - name: Move file with verbose shows rename
+    input:
+      args: ["--verbose", "original.txt", "moved.txt"]
+    expect:
+      stdout: "renamed 'original.txt' -> 'moved.txt'\n"
+      stderr: ""
+      exit: 0
+  - name: Move file into directory with verbose
+    input:
+      args: ["--verbose", "original.txt", "destdir/"]
+    expect:
+      stdout: "renamed 'original.txt' -> 'destdir/original.txt'\n"
+      stderr: ""
+      exit: 0
+  - name: Move nonexistent file reports error
+    input:
+      args: ["ghost.txt", "dest.txt"]
+    expect:
+      stdout: ""
+      stderr: "mv: cannot stat 'ghost.txt': No such file or directory\n"
+      exit: 1
+  - name: Move without arguments prints usage to stderr
+    input:
+      args: []
+    expect:
+      stdout: ""
+      stderr: "mv: missing file operand\nTry 'mv --help' for more information.\n"
+      exit: 1

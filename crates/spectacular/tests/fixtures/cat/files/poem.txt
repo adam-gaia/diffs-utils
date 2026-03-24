@@ -1,0 +1,4 @@
+roses are red
+violets are blue
+coreutils rock
+and so do you

@@ -1,0 +1,67 @@
+prefix: "SORT"
+input:
+  cmd: "sort"
+  env:
+    LC_ALL: "C"
+specs:
+  - name: Sort alphabetically
+    input:
+      stdin: "banana\napple\ncherry\n"
+    expect:
+      stdout: "apple\nbanana\ncherry\n"
+      stderr: ""
+      exit: 0
+  - name: Sort reverse with -r
+    input:
+      args: ["-r"]
+      stdin: "banana\napple\ncherry\n"
+    expect:
+      stdout: "cherry\nbanana\napple\n"
+      stderr: ""
+      exit: 0
+  - name: Sort numerically with -n
+    input:
+      args: ["-n"]
+      stdin: "10\n2\n30\n1\n"
+    expect:
+      stdout: "1\n2\n10\n30\n"
+      stderr: ""
+      exit: 0
+  - name: Sort unique with -u removes duplicates
+    input:
+      args: ["-u"]
+      stdin: "apple\nbanana\napple\ncherry\nbanana\n"
+    expect:
+      stdout: "apple\nbanana\ncherry\n"
+      stderr: ""
+      exit: 0
+  - name: Sort numeric reverse
+    input:
+      args: ["-nr"]
+      stdin: "3\n1\n2\n"
+    expect:
+      stdout: "3\n2\n1\n"
+      stderr: ""
+      exit: 0
+  - name: Sort single line is unchanged
+    input:
+      stdin: "only-line\n"
+    expect:
+      stdout: "only-line\n"
+      stderr: ""
+      exit: 0
+  - name: Sort empty input produces empty output
+    input:
+      stdin: ""
+    expect:
+      stdout: ""
+      stderr: ""
+      exit: 0
+  - name: Sort by second field with -k2
+    input:
+      args: ["-k2"]
+      stdin: "foo zzz\nbar aaa\nbaz mmm\n"
+    expect:
+      stdout: "bar aaa\nbaz mmm\nfoo zzz\n"
+      stderr: ""
+      exit: 0

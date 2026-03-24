@@ -1,0 +1,22 @@
+# TODO: report name
+
+## HEAD
+- [PASS] HEAD-001
+  Head defaults to 10 lines from stdin
+- [PASS] HEAD-002
+  Head -n 3 returns first three lines from stdin
+- [PASS] HEAD-003
+  Head -n 1 returns single line
+- [PASS] HEAD-004
+  Head file from cwd
+- [PASS] HEAD-005
+  Head -n larger than file returns whole file
+- [PASS] HEAD-006
+  Head nonexistent file reports error
+- [PASS] HEAD-007
+  Head uses env var to control lines via shell (env injection test)
+Section summary: passed: 7, skipped: 0, failed: 0 (7 total)
+
+## Summary
+Passed: 7, Skipped: 0, Failed: 0 (7 total)
+

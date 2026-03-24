@@ -1,0 +1,58 @@
+prefix: "TAIL"
+input:
+  cmd: "tail"
+specs:
+  - name: Tail defaults to last 10 lines from stdin
+    input:
+      stdin: "line1\nline2\nline3\nline4\nline5\nline6\nline7\nline8\nline9\nline10\nline11\n"
+    expect:
+      stdout: "line2\nline3\nline4\nline5\nline6\nline7\nline8\nline9\nline10\nline11\n"
+      stderr: ""
+      exit: 0
+  - name: Tail -n 2 returns last two lines
+    input:
+      args: ["-n", "2"]
+      stdin: "one\ntwo\nthree\nfour\nfive\n"
+    expect:
+      stdout: "four\nfive\n"
+      stderr: ""
+      exit: 0
+  - name: Tail -n 1 returns last line only
+    input:
+      args: ["-n", "1"]
+      stdin: "first\nsecond\nlast\n"
+    expect:
+      stdout: "last\n"
+      stderr: ""
+      exit: 0
+  - name: Tail file from cwd
+    input:
+      args: ["-n", "3", "numbers.txt"]
+      cwd: "files"
+    expect:
+      stdout: "line8\nline9\nline10\n"
+      stderr: ""
+      exit: 0
+  - name: Tail -n +2 skips first line (start from line 2)
+    input:
+      args: ["-n", "+2"]
+      stdin: "skip-me\nalpha\nbeta\ngamma\n"
+    expect:
+      stdout: "alpha\nbeta\ngamma\n"
+      stderr: ""
+      exit: 0
+  - name: Tail nonexistent file reports error
+    input:
+      args: ["ghost.txt"]
+    expect:
+      stdout: ""
+      stderr: "tail: cannot open 'ghost.txt' for reading: No such file or directory\n"
+      exit: 1
+  - name: Tail -n larger than file returns whole file
+    input:
+      args: ["-n", "100"]
+      stdin: "only\ntwo\nlines\n"
+    expect:
+      stdout: "only\ntwo\nlines\n"
+      stderr: ""
+      exit: 0

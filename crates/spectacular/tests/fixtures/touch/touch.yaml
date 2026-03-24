@@ -1,0 +1,47 @@
+prefix: "TOUCH"
+input:
+  cmd: "touch"
+  cwd: "files"
+specs:
+  - name: Create a new file produces no output
+    input:
+      args: ["newfile.txt"]
+    expect:
+      stdout: ""
+      stderr: ""
+      exit: 0
+  - name: Update an existing file produces no output
+    input:
+      args: ["existing.txt"]
+    expect:
+      stdout: ""
+      stderr: ""
+      exit: 0
+  - name: Create multiple files at once
+    input:
+      args: ["a.txt", "b.txt", "c.txt"]
+    expect:
+      stdout: ""
+      stderr: ""
+      exit: 0
+  - name: Touch with -c does not create nonexistent file
+    input:
+      args: ["-c", "will-not-be-created.txt"]
+    expect:
+      stdout: ""
+      stderr: ""
+      exit: 0
+  - name: Touch a path in a nonexistent directory fails
+    input:
+      args: ["no-such-dir/file.txt"]
+    expect:
+      stdout: ""
+      stderr: "touch: cannot touch 'no-such-dir/file.txt': No such file or directory\n"
+      exit: 1
+  - name: Set specific timestamp with -t
+    input:
+      args: ["-t", "202001010000", "existing.txt"]
+    expect:
+      stdout: ""
+      stderr: ""
+      exit: 0

@@ -1,16 +1,70 @@
+pub mod tree;
+pub use tree::{TreeDiff, tree_diff};
+
 use colored::{Color, Colorize};
 use std::fmt::Display;
 
-const DEFAULT_LEFT_MARKER: char = '-';
-const DEFAULT_RIGHT_MARKER: char = '+';
-const DEFAULT_MARKER_COUNT: usize = 4;
-const DEFAULT_INDENT_SPACES: usize = 2;
-const DEFAULT_LEFT_COLOR: Color = Color::Green;
-const DEFAULT_RIGHT_COLOR: Color = Color::Red;
+pub(crate) const DEFAULT_LEFT_MARKER: char = '-';
+pub(crate) const DEFAULT_RIGHT_MARKER: char = '+';
+pub(crate) const DEFAULT_MARKER_COUNT: usize = 4;
+pub(crate) const DEFAULT_INDENT_SPACES: usize = 2;
+pub(crate) const DEFAULT_LEFT_COLOR: Color = Color::Green;
+pub(crate) const DEFAULT_RIGHT_COLOR: Color = Color::Red;
 use anyhow::Result;
 
-fn parse_color(_s: &str) -> Result<Color> {
-    todo!();
+fn parse_color(s: &str) -> Result<Color> {
+    match s.to_lowercase().as_str() {
+        "black" => Ok(Color::Black),
+        "red" => Ok(Color::Red),
+        "green" => Ok(Color::Green),
+        "yellow" => Ok(Color::Yellow),
+        "blue" => Ok(Color::Blue),
+        "magenta" => Ok(Color::Magenta),
+        "cyan" => Ok(Color::Cyan),
+        "white" => Ok(Color::White),
+        "bright black" => Ok(Color::BrightBlack),
+        "bright red" => Ok(Color::BrightRed),
+        "bright green" => Ok(Color::BrightGreen),
+        "bright yellow" => Ok(Color::BrightYellow),
+        "bright blue" => Ok(Color::BrightBlue),
+        "bright magenta" => Ok(Color::BrightMagenta),
+        "bright cyan" => Ok(Color::BrightCyan),
+        "bright white" => Ok(Color::BrightWhite),
+        other => anyhow::bail!(
+            "unknown color {:?}; valid values: black, red, green, yellow, blue, magenta, cyan, \
+             white, bright black, bright red, bright green, bright yellow, bright blue, \
+             bright magenta, bright cyan, bright white",
+            other
+        ),
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ColorMode {
+    /// Always emit ANSI color codes (overrides NO_COLOR and TTY detection).
+    Always,
+    /// Never emit ANSI color codes.
+    Never,
+    /// Let `colored`'s TTY detection decide.
+    Auto,
+}
+
+/// Wrap `s` with ANSI color codes according to `mode`.
+/// For `Never` the string is returned as-is; for `Always`/`Auto` coloring is
+/// applied and `colored`'s own TTY / NO_COLOR logic handles the rest.
+pub(crate) fn apply_color(s: String, color: Color, mode: ColorMode) -> impl Display {
+    match mode {
+        ColorMode::Never => s.normal(),
+        ColorMode::Always | ColorMode::Auto => s.color(color),
+    }
+}
+
+/// Same as `apply_color` but for the `.dimmed()` style used on unchanged lines.
+pub(crate) fn apply_dimmed(s: String, mode: ColorMode) -> impl Display {
+    match mode {
+        ColorMode::Never => s.normal(),
+        ColorMode::Always | ColorMode::Auto => s.dimmed(),
+    }
 }
 
 #[derive(Debug)]
@@ -80,6 +134,16 @@ pub enum Diff<'a, T> {
     },
 }
 
+impl<T> Diff<'_, T> {
+    pub fn is_clean(&self) -> bool {
+        if let Diff::Same = self { true } else { false }
+    }
+
+    pub fn is_dirty(&self) -> bool {
+        !self.is_clean()
+    }
+}
+
 impl<T> Display for Diff<'_, T>
 where
     T: Display,
@@ -89,45 +153,25 @@ where
             Self::Same => write!(f, "")?,
             Self::Diff { settings, diff } => {
                 let max_num_width = settings.max_line_number.map(|x| x.ilog10() as usize + 1);
-
-                let left_color = if let Some(color) = settings.left_color {
-                    color
-                } else {
-                    DEFAULT_LEFT_COLOR
-                };
-
-                let right_color = if let Some(color) = settings.right_color {
-                    color
-                } else {
-                    DEFAULT_RIGHT_COLOR
-                };
-
+                let left_color = settings.left_color.unwrap_or(DEFAULT_LEFT_COLOR);
+                let right_color = settings.right_color.unwrap_or(DEFAULT_RIGHT_COLOR);
                 let indent = " ".repeat(settings.indent_spaces);
-
-                // TODO: force color and no color should be mutually exclusive
-                if settings.force_color {
-                    colored::control::set_override(true);
-                }
-                if settings.no_color {
-                    colored::control::set_override(false);
-                }
+                let mode = settings.color_mode();
 
                 let left_header = header(
                     Side::Left,
                     settings.left_name.as_ref(),
                     settings.left_marker,
                     settings.marker_count,
-                )
-                .color(left_color);
+                );
                 let right_header = header(
                     Side::Right,
                     settings.right_name.as_ref(),
                     settings.right_marker,
                     settings.marker_count,
-                )
-                .color(right_color);
-                writeln!(f, "{left_header}")?;
-                writeln!(f, "{right_header}")?;
+                );
+                writeln!(f, "{}", apply_color(left_header, left_color, mode))?;
+                writeln!(f, "{}", apply_color(right_header, right_color, mode))?;
 
                 let mut line_num_a = 0;
                 let mut line_num_b = 0;
@@ -150,14 +194,13 @@ where
 
                     let line_num_a_display = display_str(line_num_a_display, max_num_width);
                     let line_num_b_display = display_str(line_num_b_display, max_num_width);
-
                     let line = format!(
                         "{indent}{line_num_a_display}{indent}{line_num_b_display} {sep} {content}"
                     );
                     let line = match color {
-                        ColorSide::Left => line.color(left_color),
-                        ColorSide::Right => line.color(right_color),
-                        ColorSide::Both => line.dimmed(),
+                        ColorSide::Left => apply_color(line, left_color, mode).to_string(),
+                        ColorSide::Right => apply_color(line, right_color, mode).to_string(),
+                        ColorSide::Both => apply_dimmed(line, mode).to_string(),
                     };
                     writeln!(f, "{line}")?;
                 }
@@ -167,7 +210,63 @@ where
     }
 }
 
-/// Compare 'expected' to 'actual', where 'actual' is (well probably) a modified version of 'expected'
+pub fn char_diff_t<'a, T>(
+    left: &'a Diffable<T>,
+    right: &'a Diffable<T>,
+    settings: &'a DiffSettings,
+) -> Diff<'a, char> {
+    char_diff(&left.repr, &right.repr, settings)
+}
+
+/// Char-by-char comparison of 'expected' to 'actual', where 'actual' is (probably) a modified version of 'expected'
+pub fn char_diff<'a>(left: &'a str, right: &'a str, settings: &'a DiffSettings) -> Diff<'a, char> {
+    let diff = diff::chars(left, right);
+    let mut same = true;
+
+    // TODO: we probs need to forcibly modify settings so diffs arent printed line by line
+
+    for line in &diff {
+        match line {
+            diff::Result::Left(_) => {
+                same = false;
+                break;
+            }
+            diff::Result::Both(_, _) => {
+                continue;
+            }
+            diff::Result::Right(_) => {
+                same = false;
+                break;
+            }
+        }
+    }
+    if same {
+        Diff::Same
+    } else {
+        Diff::Diff { settings, diff }
+    }
+}
+
+#[derive(Debug, Eq, PartialEq)]
+pub struct Diffable<T> {
+    thing: T,
+    repr: String,
+}
+
+impl<T> Diffable<T>
+where
+    T: Display,
+{
+    pub fn new(thing: T) -> Self {
+        let repr = thing.to_string();
+        Self { thing, repr }
+    }
+
+    pub fn repr(&self) -> &str {
+        &self.repr
+    }
+}
+
 pub fn line_diff<'a>(
     left: &'a str,
     right: &'a str,
@@ -198,8 +297,56 @@ pub fn line_diff<'a>(
     }
 }
 
+/// Line-by-line comparison of 'expected' to 'actual', where 'actual' is (probably) a modified version of 'expected'
+pub fn line_diff_t<'a, T>(
+    left: &'a Diffable<T>,
+    right: &'a Diffable<T>,
+    settings: &'a DiffSettings,
+) -> Diff<'a, &'a str>
+where
+    T: Display,
+{
+    line_diff(&left.repr, &right.repr, settings)
+}
+
 // TODO: settings for no line numbers, plain style, no header, etc
 // TODO: tests
+
+#[derive(Debug, Clone)]
+pub enum IndentKind {
+    Space,
+    Tab,
+}
+
+#[derive(Debug, Clone)]
+pub struct Indent {
+    kind: IndentKind,
+    size: usize,
+}
+
+impl Default for Indent {
+    fn default() -> Self {
+        Self {
+            kind: IndentKind::Space,
+            size: 4,
+        }
+    }
+}
+
+impl Display for Indent {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        let n = self.size;
+        let indent = match self.kind {
+            IndentKind::Space => " ".repeat(n),
+            IndentKind::Tab => "\t".repeat(n),
+        };
+        write!(f, "{indent}")
+    }
+}
+
+pub fn parse_indent(s: &str) -> Result<Indent> {
+    todo!();
+}
 
 #[derive(Debug, Clone, clap::Parser)]
 pub struct DiffSettings {
@@ -235,11 +382,34 @@ pub struct DiffSettings {
 
     #[clap(skip)]
     max_line_number: Option<usize>,
+
+    #[clap(skip)]
+    indent: Indent,
 }
 
 impl DiffSettings {
     pub fn new() -> Self {
         Self::default()
+    }
+
+    /// Resolve the effective color mode.
+    ///
+    /// Priority (highest wins):
+    /// 1. `force_color` → Always
+    /// 2. `NO_COLOR` env var set to a non-empty value → Never
+    /// 3. `no_color` flag → Never
+    /// 4. Otherwise → Auto (colored's TTY detection)
+    pub fn color_mode(&self) -> ColorMode {
+        if self.force_color {
+            return ColorMode::Always;
+        }
+        if std::env::var("NO_COLOR").map_or(false, |v| !v.is_empty()) {
+            return ColorMode::Never;
+        }
+        if self.no_color {
+            return ColorMode::Never;
+        }
+        ColorMode::Auto
     }
 
     // TODO full builder stuff
@@ -252,6 +422,10 @@ impl DiffSettings {
     pub fn max_line_number(mut self, n: usize) -> Self {
         self.max_line_number = Some(n);
         self
+    }
+
+    pub fn indent(&self) -> &Indent {
+        &self.indent
     }
 }
 
@@ -269,6 +443,7 @@ impl Default for DiffSettings {
             right_color: Some(DEFAULT_RIGHT_COLOR),
             no_color: false,
             max_line_number: None,
+            indent: Indent::default(),
         }
     }
 }

@@ -1,6 +1,6 @@
 # Spectacular
 
-Given a spec file, `spectacular` runs tests that validate a program conforms to a spec of given inputs and expected outputs.
+Given a YAML spec file (`.yaml`), `spectacular` runs tests that validate a program conforms to a spec of given inputs and expected outputs.
 
 - Inputs:
   - stdin
@@ -15,5 +15,6 @@ Given a spec file, `spectacular` runs tests that validate a program conforms to 
 
 ## Similar tools
 
+- [trycmd](https://crates.io/crates/trycmd)
 - [mantra](https://github.com/mhatzl/mantra)
 - [tracey](https://github.com/bearcove/tracey)

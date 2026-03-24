@@ -1,0 +1,54 @@
+prefix: "SPEC"
+specs:
+  - name: No args prints usage
+    input:
+      cmd: "specs"
+    expect:
+      stdout: ""
+      stderr: "Usage: specs <COMMAND>\n\nCommands:\n[...]\n\nOptions:\n[...]\n\n"
+      exit: 2
+  - name: --help flag prints full usage
+    input:
+      cmd: "specs"
+      args: ["--help"]
+    expect:
+      stdout: |
+        Usage: specs <COMMAND>
+
+        Commands:
+          lint    Parse spec files and report any format errors. Does not run specs
+          verify  Lint spec files and, if they are valid, run the specs inside them
+          help    Print this message or the help of the given subcommand(s)
+
+        Options:
+          -h, --help  Print help
+      stderr: ""
+      exit: 0
+  - name: Nonexistent file prints lint error
+    input:
+      cmd: "specs"
+      args: ["verify", "/nonexistent/file.yaml"]
+    expect:
+      stdout: ""
+      stderr: |
+        Lint error in /nonexistent/file.yaml:
+        No such file or directory (os error 2)
+      exit: 1
+  - name: Lint valid spec file exits 0
+    input:
+      cmd: "specs"
+      args: ["lint", "docs/specs.yaml"]
+    expect:
+      stdout: "Linted 1 file(s): OK\n"
+      stderr: ""
+      exit: 0
+  - name: Lint malformed spec file exits 1
+    input:
+      cmd: "specs"
+      args: ["lint", "tests/fixtures/bad-spec.yaml"]
+    expect:
+      stdout: ""
+      stderr: |
+        Lint error in tests/fixtures/bad-spec.yaml:
+        spec 'Missing cmd' has no cmd (not provided at file or spec level)
+      exit: 1

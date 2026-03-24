@@ -1,0 +1,46 @@
+prefix: "MKDIR"
+input:
+  cmd: "mkdir"
+specs:
+  - name: Create a single directory in temp
+    input:
+      args: ["/tmp/specs-mkdir-test-single"]
+    expect:
+      stdout: ""
+      stderr: ""
+      exit: 0
+  - name: Create nested directories with -p
+    input:
+      args: ["-p", "/tmp/specs-mkdir-test-nested/a/b/c"]
+    expect:
+      stdout: ""
+      stderr: ""
+      exit: 0
+  - name: Create multiple directories at once
+    input:
+      args: ["/tmp/specs-mkdir-test-multi1", "/tmp/specs-mkdir-test-multi2"]
+    expect:
+      stdout: ""
+      stderr: ""
+      exit: 0
+  - name: Already exists without -p is an error
+    input:
+      args: ["/tmp"]
+    expect:
+      stdout: ""
+      stderr: "mkdir: cannot create directory '/tmp': File exists\n"
+      exit: 1
+  - name: Missing parent without -p is an error
+    input:
+      args: ["/tmp/specs-mkdir-no-parent/child"]
+    expect:
+      stdout: ""
+      stderr: "mkdir: cannot create directory '/tmp/specs-mkdir-no-parent/child': No such file or directory\n"
+      exit: 1
+  - name: Verbose flag shows what was created
+    input:
+      args: ["--verbose", "/tmp/specs-mkdir-test-verbose"]
+    expect:
+      stdout: "mkdir: created directory '/tmp/specs-mkdir-test-verbose'\n"
+      stderr: ""
+      exit: 0

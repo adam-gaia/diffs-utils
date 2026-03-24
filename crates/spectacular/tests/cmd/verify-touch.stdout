@@ -1,0 +1,20 @@
+# TODO: report name
+
+## TOUCH
+- [PASS] TOUCH-001
+  Create a new file produces no output
+- [PASS] TOUCH-002
+  Update an existing file produces no output
+- [PASS] TOUCH-003
+  Create multiple files at once
+- [PASS] TOUCH-004
+  Touch with -c does not create nonexistent file
+- [PASS] TOUCH-005
+  Touch a path in a nonexistent directory fails
+- [PASS] TOUCH-006
+  Set specific timestamp with -t
+Section summary: passed: 6, skipped: 0, failed: 0 (6 total)
+
+## Summary
+Passed: 6, Skipped: 0, Failed: 0 (6 total)
+

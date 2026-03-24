@@ -1,0 +1,28 @@
+# TODO: report name
+
+## MV
+- [PASS] MV-001
+  Rename file is silent on success
+- [PASS] MV-002
+  Move file with verbose shows rename
+- [PASS] MV-003
+  Move file into directory with verbose
+- [PASS] MV-004
+  Move nonexistent file reports error
+- [FAIL] MV-005
+  Move without arguments prints usage to stderr
+  Mismatched stderr:
+  ---- left:  actual
+  ++++ right: expected
+    1  1 | mv: missing file operand
+    2    - Try '/nix/store/hlxw2q9qansq7bn52xvlb5badw3z1v8s-coreutils-9.10/bin/mv --help' for more information.
+       2 + Try 'mv --help' for more information.
+    3  3 | 
+  
+Section summary: passed: 4, skipped: 0, failed: 1 (5 total)
+
+## Summary
+Passed: 4, Skipped: 0, Failed: 1 (5 total)
+Failures:
+- MV::MV-005: Move without arguments prints usage to stderr
+

@@ -1,22 +1,18 @@
-use anyhow::{Result, anyhow};
-use serde::Deserialize;
-use std::{
-    collections::HashMap,
-    fmt::Display,
-    fs,
-    path::{Path, PathBuf},
-    str::FromStr,
-};
-use winnow::combinator::seq;
-use winnow::combinator::{alt, opt};
-use winnow::{Parser, error::ContextError};
-use winnow::{combinator::repeat, token::rest};
+use anyhow::anyhow;
+use std::{fmt::Display, str::FromStr};
 
 #[derive(Debug, Eq, PartialEq)]
 pub struct Stream(String);
+
 impl Default for Stream {
     fn default() -> Self {
         Self(String::new())
+    }
+}
+
+impl Display for Stream {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.0)
     }
 }
 
@@ -26,13 +22,15 @@ impl Stream {
     }
 }
 
-fn stream(s: &mut &str) -> winnow::Result<Stream> {
-    rest.map(|s: &str| Stream(s.to_string())).parse_next(s)
+impl From<String> for Stream {
+    fn from(value: String) -> Self {
+        Self(value)
+    }
 }
 
 impl FromStr for Stream {
     type Err = anyhow::Error;
     fn from_str(s: &str) -> std::result::Result<Self, Self::Err> {
-        stream.parse(s).map_err(|e| anyhow!("{e}"))
+        Ok(Self(s.to_string()))
     }
 }

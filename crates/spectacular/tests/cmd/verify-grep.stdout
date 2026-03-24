@@ -1,0 +1,28 @@
+# TODO: report name
+
+## GREP
+- [PASS] GREP-001
+  Match lines containing pattern from stdin
+- [PASS] GREP-002
+  No match returns exit 1 with no output
+- [PASS] GREP-003
+  Case-insensitive match with -i
+- [PASS] GREP-004
+  Invert match with -v
+- [PASS] GREP-005
+  Print line numbers with -n
+- [PASS] GREP-006
+  Count matching lines with -c
+- [PASS] GREP-007
+  Print only matched portion with -o
+- [PASS] GREP-008
+  Extended regex with -E
+- [PASS] GREP-009
+  Search file in cwd with line numbers
+- [PASS] GREP-010
+  Nonexistent file reports error with exit 2
+Section summary: passed: 10, skipped: 0, failed: 0 (10 total)
+
+## Summary
+Passed: 10, Skipped: 0, Failed: 0 (10 total)
+

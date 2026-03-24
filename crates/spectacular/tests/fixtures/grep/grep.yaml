@@ -1,0 +1,87 @@
+prefix: "GREP"
+input:
+  cmd: "grep"
+  env:
+    # Disable color output for predictable results
+    GREP_COLORS: ""
+    NO_COLOR: "1"
+specs:
+  - name: Match lines containing pattern from stdin
+    input:
+      args: ["apple"]
+      stdin: "apple pie\nbanana split\napricot jam\n"
+    expect:
+      stdout: "apple pie\n"
+      stderr: ""
+      exit: 0
+  - name: No match returns exit 1 with no output
+    input:
+      args: ["mango"]
+      stdin: "apple pie\nbanana split\n"
+    expect:
+      stdout: ""
+      stderr: ""
+      exit: 1
+  - name: Case-insensitive match with -i
+    input:
+      args: ["-i", "apple"]
+      stdin: "APPLE PIE\nbanana split\napple tart\n"
+    expect:
+      stdout: "APPLE PIE\napple tart\n"
+      stderr: ""
+      exit: 0
+  - name: Invert match with -v
+    input:
+      args: ["-v", "apple"]
+      stdin: "apple pie\nbanana split\ncherry bomb\n"
+    expect:
+      stdout: "banana split\ncherry bomb\n"
+      stderr: ""
+      exit: 0
+  - name: Print line numbers with -n
+    input:
+      args: ["-n", "apple"]
+      stdin: "apple pie\nbanana split\napricot jam\n"
+    expect:
+      stdout: "1:apple pie\n"
+      stderr: ""
+      exit: 0
+  - name: Count matching lines with -c
+    input:
+      args: ["-c", "apple", "haystack.txt"]
+      cwd: "files"
+    expect:
+      stdout: "1\n"
+      stderr: ""
+      exit: 0
+  - name: Print only matched portion with -o
+    input:
+      args: ["-o", "ap[a-z]*"]
+      stdin: "apple pie\napricot jam\nbanana\n"
+    expect:
+      stdout: "apple\napricot\n"
+      stderr: ""
+      exit: 0
+  - name: Extended regex with -E
+    input:
+      args: ["-E", "apple|cherry"]
+      stdin: "apple pie\nbanana split\ncherry bomb\n"
+    expect:
+      stdout: "apple pie\ncherry bomb\n"
+      stderr: ""
+      exit: 0
+  - name: Search file in cwd with line numbers
+    input:
+      args: ["-n", "apple", "haystack.txt"]
+      cwd: "files"
+    expect:
+      stdout: "1:apple pie\n"
+      stderr: ""
+      exit: 0
+  - name: Nonexistent file reports error with exit 2
+    input:
+      args: ["pattern", "ghost.txt"]
+    expect:
+      stdout: ""
+      stderr: "[[..]]: ghost.txt: No such file or directory\n"
+      exit: 2

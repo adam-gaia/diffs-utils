@@ -1,0 +1,28 @@
+# TODO: report name
+
+## AWK
+- [PASS] AWK-001
+  Print second field of each line
+- [PASS] AWK-002
+  Custom field separator with -F
+- [PASS] AWK-003
+  Filter rows where field meets condition
+- [PASS] AWK-004
+  Sum a column and print total in END block
+- [PASS] AWK-005
+  Print line number and content with NR
+- [PASS] AWK-006
+  Count lines with END and NR
+- [PASS] AWK-007
+  Print number of fields per line with NF
+- [PASS] AWK-008
+  Deduplicate lines preserving order
+- [PASS] AWK-009
+  Process file from cwd
+- [PASS] AWK-010
+  Built-in variable FILENAME is set when reading file
+Section summary: passed: 10, skipped: 0, failed: 0 (10 total)
+
+## Summary
+Passed: 10, Skipped: 0, Failed: 0 (10 total)
+

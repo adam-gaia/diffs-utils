@@ -1,0 +1,20 @@
+# TODO: report name
+
+## CP
+- [PASS] CP-001
+  Copy file produces no output on success
+- [PASS] CP-002
+  Copy file with verbose shows source and dest
+- [PASS] CP-003
+  Copy file into directory with verbose
+- [PASS] CP-004
+  Copy nonexistent file reports error
+- [PASS] CP-005
+  Copy to nonexistent directory reports error
+- [PASS] CP-006
+  Copy preserving attributes with -p is silent on success
+Section summary: passed: 6, skipped: 0, failed: 0 (6 total)
+
+## Summary
+Passed: 6, Skipped: 0, Failed: 0 (6 total)
+

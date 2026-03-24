@@ -1,0 +1,23 @@
+prefix: "PRT"
+# paths_relative_to redirects all relative paths (cwd, stdout_file, stderr_file)
+# to be resolved under data/ instead of next to this spec file.
+paths_relative_to: "data"
+input:
+  cmd: "cat"
+specs:
+  - name: cat file using cwd from data/files
+    input:
+      args: ["hello.txt"]
+      cwd: "files"
+    expect:
+      stdout: "hello world\n"
+      stderr: ""
+      exit: 0
+  - name: stdout_file loaded from data/
+    input:
+      cmd: "echo"
+      args: ["hello world"]
+    expect:
+      stdout_file: "expected-cat.txt"
+      stderr: ""
+      exit: 0

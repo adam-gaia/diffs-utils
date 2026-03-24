@@ -17,3 +17,17 @@ impl FromStr for Description {
         Ok(Description(s.to_string()))
     }
 }
+
+impl Display for Description {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        // Normalize multi-line text to a single prose line for use in reports.
+        let normalized = self
+            .0
+            .split('\n')
+            .map(str::trim)
+            .filter(|s| !s.is_empty())
+            .collect::<Vec<_>>()
+            .join(" ");
+        write!(f, "{normalized}")
+    }
+}

@@ -1,0 +1,67 @@
+# TODO: report name
+
+## MKDIR
+- [PASS] MKDIR-002
+  Create nested directories with -p
+- [PASS] MKDIR-004
+  Already exists without -p is an error
+- [PASS] MKDIR-005
+  Missing parent without -p is an error
+- [FAIL] MKDIR-001
+  Create a single directory in temp
+  Mismatched code:
+  ---- left:  actual
+  ++++ right: expected
+    1    - 1
+       1 + 0
+  
+  Mismatched stderr:
+  ---- left:  actual
+  ++++ right: expected
+    1    - mkdir: cannot create directory '/tmp/specs-mkdir-test-single': File exists
+    2    - 
+  
+- [FAIL] MKDIR-003
+  Create multiple directories at once
+  Mismatched code:
+  ---- left:  actual
+  ++++ right: expected
+    1    - 1
+       1 + 0
+  
+  Mismatched stderr:
+  ---- left:  actual
+  ++++ right: expected
+    1    - mkdir: cannot create directory '/tmp/specs-mkdir-test-multi1': File exists
+    2    - mkdir: cannot create directory '/tmp/specs-mkdir-test-multi2': File exists
+    3    - 
+  
+- [FAIL] MKDIR-006
+  Verbose flag shows what was created
+  Mismatched code:
+  ---- left:  actual
+  ++++ right: expected
+    1    - 1
+       1 + 0
+  
+  Mismatched stdout:
+  ---- left:  actual
+  ++++ right: expected
+       1 + mkdir: created directory '/tmp/specs-mkdir-test-verbose'
+       2 + 
+  
+  Mismatched stderr:
+  ---- left:  actual
+  ++++ right: expected
+    1    - mkdir: cannot create directory '/tmp/specs-mkdir-test-verbose': File exists
+    2    - 
+  
+Section summary: passed: 3, skipped: 0, failed: 3 (6 total)
+
+## Summary
+Passed: 3, Skipped: 0, Failed: 3 (6 total)
+Failures:
+- MKDIR::MKDIR-001: Create a single directory in temp
+- MKDIR::MKDIR-003: Create multiple directories at once
+- MKDIR::MKDIR-006: Verbose flag shows what was created
+

@@ -1,0 +1,60 @@
+prefix: "HEAD"
+input:
+  cmd: "head"
+specs:
+  - name: Head defaults to 10 lines from stdin
+    input:
+      stdin: "line1\nline2\nline3\nline4\nline5\nline6\nline7\nline8\nline9\nline10\nline11\n"
+    expect:
+      stdout: "line1\nline2\nline3\nline4\nline5\nline6\nline7\nline8\nline9\nline10\n"
+      stderr: ""
+      exit: 0
+  - name: Head -n 3 returns first three lines from stdin
+    input:
+      args: ["-n", "3"]
+      stdin: "one\ntwo\nthree\nfour\nfive\n"
+    expect:
+      stdout: "one\ntwo\nthree\n"
+      stderr: ""
+      exit: 0
+  - name: Head -n 1 returns single line
+    input:
+      args: ["-n", "1"]
+      stdin: "only-first\nsecond\nthird\n"
+    expect:
+      stdout: "only-first\n"
+      stderr: ""
+      exit: 0
+  - name: Head file from cwd
+    input:
+      args: ["-n", "3", "numbers.txt"]
+      cwd: "files"
+    expect:
+      stdout: "line1\nline2\nline3\n"
+      stderr: ""
+      exit: 0
+  - name: Head -n larger than file returns whole file
+    input:
+      args: ["-n", "100", "numbers.txt"]
+      cwd: "files"
+    expect:
+      stdout: "line1\nline2\nline3\nline4\nline5\nline6\nline7\nline8\nline9\nline10\n"
+      stderr: ""
+      exit: 0
+  - name: Head nonexistent file reports error
+    input:
+      args: ["ghost.txt"]
+    expect:
+      stdout: ""
+      stderr: "head: cannot open 'ghost.txt' for reading: No such file or directory\n"
+      exit: 1
+  - name: Head uses env var to control lines via shell (env injection test)
+    input:
+      args: ["-n", "2"]
+      stdin: "alpha\nbeta\ngamma\n"
+      env:
+        LC_ALL: "C"
+    expect:
+      stdout: "alpha\nbeta\n"
+      stderr: ""
+      exit: 0

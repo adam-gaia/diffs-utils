@@ -1,0 +1,12 @@
+# TODO: report name
+
+## PRT
+- [PASS] PRT-001
+  cat file using cwd from data/files
+- [PASS] PRT-002
+  stdout_file loaded from data/
+Section summary: passed: 2, skipped: 0, failed: 0 (2 total)
+
+## Summary
+Passed: 2, Skipped: 0, Failed: 0 (2 total)
+

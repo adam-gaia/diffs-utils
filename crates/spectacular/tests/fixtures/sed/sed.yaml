@@ -1,0 +1,76 @@
+prefix: "SED"
+input:
+  cmd: "sed"
+specs:
+  - name: Substitute first occurrence on each line
+    input:
+      args: ["s/foo/FOO/"]
+      stdin: "foo bar foo\nbaz foo\nqux\n"
+    expect:
+      stdout: "FOO bar foo\nbaz FOO\nqux\n"
+      stderr: ""
+      exit: 0
+  - name: Substitute all occurrences with g flag
+    input:
+      args: ["s/foo/X/g"]
+      stdin: "foo foo foo\nbar foo\n"
+    expect:
+      stdout: "X X X\nbar X\n"
+      stderr: ""
+      exit: 0
+  - name: Delete matching lines with d command
+    input:
+      args: ["/bar/d"]
+      stdin: "foo\nbar\nbaz\nbar again\n"
+    expect:
+      stdout: "foo\nbaz\n"
+      stderr: ""
+      exit: 0
+  - name: Print only matching lines with -n and p
+    input:
+      args: ["-n", "/hello/p"]
+      stdin: "hello world\ngoodbye\nhello again\n"
+    expect:
+      stdout: "hello world\nhello again\n"
+      stderr: ""
+      exit: 0
+  - name: Address range substitution on lines 1 to 2
+    input:
+      args: ["1,2s/line/LINE/"]
+      stdin: "line one\nline two\nline three\n"
+    expect:
+      stdout: "LINE one\nLINE two\nline three\n"
+      stderr: ""
+      exit: 0
+  - name: Delete lines matching pattern
+    input:
+      args: ["/hello/d"]
+      stdin: "hello\nworld\nhello again\n"
+    expect:
+      stdout: "world\n"
+      stderr: ""
+      exit: 0
+  - name: Append text after matching line with a command
+    input:
+      args: ["/foo/a\\inserted line"]
+      stdin: "foo\nbar\n"
+    expect:
+      stdout: "foo\ninserted line\nbar\n"
+      stderr: ""
+      exit: 0
+  - name: Substitute on file in cwd
+    input:
+      args: ["s/hello/HELLO/", "data.txt"]
+      cwd: "files"
+    expect:
+      stdout: "HELLO world\nfoo bar baz\nHELLO WORLD\none two three\n"
+      stderr: ""
+      exit: 0
+  - name: Back-references collapse repeated chars
+    input:
+      args: ["s/\\(.\\)\\1/[\\1]/g"]
+      stdin: "aabbcc\nxxyy\n"
+    expect:
+      stdout: "[a][b][c]\n[x][y]\n"
+      stderr: ""
+      exit: 0

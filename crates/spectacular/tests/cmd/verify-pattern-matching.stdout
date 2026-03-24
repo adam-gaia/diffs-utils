@@ -1,0 +1,18 @@
+# TODO: report name
+
+## PAT
+- [PASS] PAT-001
+  [..] matches rest of line
+- [PASS] PAT-002
+  [[...]] skips intermediate lines
+- [PASS] PAT-003
+  [[...]] at end matches remaining output
+- [PASS] PAT-004
+  [[CWD]] matches test working directory
+- [PASS] PAT-005
+  [[HOME]] matches HOME env var
+Section summary: passed: 5, skipped: 0, failed: 0 (5 total)
+
+## Summary
+Passed: 5, Skipped: 0, Failed: 0 (5 total)
+

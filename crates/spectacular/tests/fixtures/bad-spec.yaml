@@ -1,0 +1,5 @@
+prefix: "SPEC"
+specs:
+  - name: Missing cmd
+    expect:
+      exit: 0

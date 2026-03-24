@@ -1,0 +1,3 @@
+bin.name = "specs"
+args = ["lint", "tests/fixtures/bad-spec.yaml"]
+status.code = 1

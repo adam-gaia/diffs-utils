@@ -1,0 +1,22 @@
+# TODO: report name
+
+## TAIL
+- [PASS] TAIL-001
+  Tail defaults to last 10 lines from stdin
+- [PASS] TAIL-002
+  Tail -n 2 returns last two lines
+- [PASS] TAIL-003
+  Tail -n 1 returns last line only
+- [PASS] TAIL-004
+  Tail file from cwd
+- [PASS] TAIL-005
+  Tail -n +2 skips first line (start from line 2)
+- [PASS] TAIL-006
+  Tail nonexistent file reports error
+- [PASS] TAIL-007
+  Tail -n larger than file returns whole file
+Section summary: passed: 7, skipped: 0, failed: 0 (7 total)
+
+## Summary
+Passed: 7, Skipped: 0, Failed: 0 (7 total)
+

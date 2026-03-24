@@ -1,0 +1,72 @@
+prefix: "LS"
+input:
+  cmd: "ls"
+  env:
+    # Force no color so output is plain text
+    LS_COLORS: ""
+specs:
+  - name: List files in cwd alphabetically
+    input:
+      args: ["--color=never", "-1"]
+      cwd: "files"
+    expect:
+      stdout: |
+        alpha.txt
+        beta.txt
+        subdir
+      stderr: ""
+      exit: 0
+  - name: List with long format uses pattern for timestamps
+    input:
+      args: ["--color=never", "-l", "alpha.txt"]
+      cwd: "files"
+    expect:
+      stdout: "-rw-r--r-- [[..]]\n"
+      stderr: ""
+      exit: 0
+  - name: List only file names with -1 flag
+    input:
+      args: ["--color=never", "-1", "alpha.txt", "beta.txt"]
+      cwd: "files"
+    expect:
+      stdout: "alpha.txt\nbeta.txt\n"
+      stderr: ""
+      exit: 0
+  - name: List directory entry itself with -d
+    input:
+      args: ["--color=never", "-d", "subdir"]
+      cwd: "files"
+    expect:
+      stdout: "subdir\n"
+      stderr: ""
+      exit: 0
+  - name: List with -la shows total and dot entries
+    input:
+      args: ["--color=never", "-la", "--time-style=+FIXED"]
+      cwd: "files"
+    expect:
+      stdout: |
+        total [[..]]
+        drwxr-xr-x [[..]]
+        drwxr-xr-x [[..]]
+        -rw-r--r-- [[..]]
+        -rw-r--r-- [[..]]
+        drwxr-xr-x [[..]]
+      stderr: ""
+      exit: 0
+  - name: Nonexistent file prints error to stderr
+    input:
+      args: ["--color=never", "nonexistent.txt"]
+      cwd: "files"
+    expect:
+      stdout: ""
+      stderr: "ls: cannot access 'nonexistent.txt': No such file or directory\n"
+      exit: 2
+  - name: List subdir contents
+    input:
+      args: ["--color=never", "-1", "subdir"]
+      cwd: "files"
+    expect:
+      stdout: ""
+      stderr: ""
+      exit: 0

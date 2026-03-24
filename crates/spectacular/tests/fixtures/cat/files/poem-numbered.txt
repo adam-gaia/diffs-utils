@@ -1,0 +1,4 @@
+     1	roses are red
+     2	violets are blue
+     3	coreutils rock
+     4	and so do you

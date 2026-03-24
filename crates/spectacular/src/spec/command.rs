@@ -1,28 +1,5 @@
-use anyhow::{Result, anyhow};
-use serde::Deserialize;
-use std::{
-    collections::HashMap,
-    fmt::Display,
-    fs,
-    path::{Path, PathBuf},
-    str::FromStr,
-};
-
-use crate::spec::word;
-use winnow::{
-    Parser,
-    combinator::separated,
-    error::{ContextError, StrContext},
-};
-use winnow::{ascii::newline, combinator::seq};
-use winnow::{
-    ascii::space1,
-    combinator::{delimited, repeat},
-};
-use winnow::{
-    combinator::{alt, opt},
-    token::take_till,
-};
+use anyhow::anyhow;
+use std::str::FromStr;
 
 #[derive(Debug, Eq, PartialEq)]
 pub struct Command {
@@ -40,26 +17,15 @@ impl Command {
     }
 }
 
-fn args(s: &mut &str) -> winnow::Result<Vec<String>> {
-    let _ = space1.parse_next(s)?;
-    separated(0.., word, space1).parse_next(s)
-}
-
-fn command(s: &mut &str) -> winnow::Result<Command> {
-    let exec = word
-        .context(StrContext::Label("command executable"))
-        .parse_next(s)?;
-    let args = opt(args).parse_next(s)?;
-    let args = match args {
-        Some(args) => args,
-        None => Vec::new(),
-    };
-    Ok(Command { exec, args })
-}
-
 impl FromStr for Command {
     type Err = anyhow::Error;
     fn from_str(s: &str) -> std::result::Result<Self, Self::Err> {
-        command.parse(s).map_err(|e| anyhow!("{e}"))
+        let mut parts = s.split_whitespace();
+        let exec = parts
+            .next()
+            .ok_or_else(|| anyhow!("empty command string"))?
+            .to_string();
+        let args = parts.map(|a| a.to_string()).collect();
+        Ok(Command { exec, args })
     }
 }

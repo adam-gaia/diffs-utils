@@ -1,0 +1,26 @@
+# TODO: report name
+
+## SED
+- [PASS] SED-001
+  Substitute first occurrence on each line
+- [PASS] SED-002
+  Substitute all occurrences with g flag
+- [PASS] SED-003
+  Delete matching lines with d command
+- [PASS] SED-004
+  Print only matching lines with -n and p
+- [PASS] SED-005
+  Address range substitution on lines 1 to 2
+- [PASS] SED-006
+  Delete lines matching pattern
+- [PASS] SED-007
+  Append text after matching line with a command
+- [PASS] SED-008
+  Substitute on file in cwd
+- [PASS] SED-009
+  Back-references collapse repeated chars
+Section summary: passed: 9, skipped: 0, failed: 0 (9 total)
+
+## Summary
+Passed: 9, Skipped: 0, Failed: 0 (9 total)
+

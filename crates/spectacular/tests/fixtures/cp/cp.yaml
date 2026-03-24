@@ -1,0 +1,47 @@
+prefix: "CP"
+input:
+  cmd: "cp"
+  cwd: "files"
+specs:
+  - name: Copy file produces no output on success
+    input:
+      args: ["source.txt", "copy.txt"]
+    expect:
+      stdout: ""
+      stderr: ""
+      exit: 0
+  - name: Copy file with verbose shows source and dest
+    input:
+      args: ["--verbose", "source.txt", "verbose-copy.txt"]
+    expect:
+      stdout: "'source.txt' -> 'verbose-copy.txt'\n"
+      stderr: ""
+      exit: 0
+  - name: Copy file into directory with verbose
+    input:
+      args: ["--verbose", "source.txt", "destdir/"]
+    expect:
+      stdout: "'source.txt' -> 'destdir/source.txt'\n"
+      stderr: ""
+      exit: 0
+  - name: Copy nonexistent file reports error
+    input:
+      args: ["ghost.txt", "dest.txt"]
+    expect:
+      stdout: ""
+      stderr: "cp: cannot stat 'ghost.txt': No such file or directory\n"
+      exit: 1
+  - name: Copy to nonexistent directory reports error
+    input:
+      args: ["source.txt", "no-such-dir/dest.txt"]
+    expect:
+      stdout: ""
+      stderr: "cp: cannot create regular file 'no-such-dir/dest.txt': No such file or directory\n"
+      exit: 1
+  - name: Copy preserving attributes with -p is silent on success
+    input:
+      args: ["-p", "source.txt", "preserved.txt"]
+    expect:
+      stdout: ""
+      stderr: ""
+      exit: 0

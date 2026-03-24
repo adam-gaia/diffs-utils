@@ -1,0 +1,24 @@
+# TODO: report name
+
+## WC
+- [PASS] WC-001
+  Count lines in stdin with -l
+- [PASS] WC-002
+  Count words in stdin with -w
+- [PASS] WC-003
+  Count bytes in stdin with -c
+- [PASS] WC-004
+  Count lines in file
+- [PASS] WC-005
+  Count words in file
+- [PASS] WC-006
+  Default wc on file shows lines words bytes
+- [PASS] WC-007
+  wc on nonexistent file reports error
+- [PASS] WC-008
+  Count chars with -m equals bytes for ASCII
+Section summary: passed: 8, skipped: 0, failed: 0 (8 total)
+
+## Summary
+Passed: 8, Skipped: 0, Failed: 0 (8 total)
+

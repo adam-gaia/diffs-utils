@@ -1,0 +1,84 @@
+prefix: "AWK"
+input:
+  cmd: "awk"
+specs:
+  - name: Print second field of each line
+    input:
+      args: ["{print $2}"]
+      stdin: "a 1\nb 2\nc 3\n"
+    expect:
+      stdout: "1\n2\n3\n"
+      stderr: ""
+      exit: 0
+  - name: Custom field separator with -F
+    input:
+      args: ["-F:", "{print $2}"]
+      stdin: "foo:bar:baz\nalpha:beta:gamma\n"
+    expect:
+      stdout: "bar\nbeta\n"
+      stderr: ""
+      exit: 0
+  - name: Filter rows where field meets condition
+    input:
+      args: ["$2 >= 90 {print $1}"]
+      stdin: "alice 85\nbob 92\ncarol 78\ndave 95\n"
+    expect:
+      stdout: "bob\ndave\n"
+      stderr: ""
+      exit: 0
+  - name: Sum a column and print total in END block
+    input:
+      args: ["{sum += $1} END {print sum}"]
+      stdin: "1\n2\n3\n4\n5\n"
+    expect:
+      stdout: "15\n"
+      stderr: ""
+      exit: 0
+  - name: Print line number and content with NR
+    input:
+      args: ["{print NR\": \"$0}"]
+      stdin: "alpha\nbeta\ngamma\n"
+    expect:
+      stdout: "1: alpha\n2: beta\n3: gamma\n"
+      stderr: ""
+      exit: 0
+  - name: Count lines with END and NR
+    input:
+      args: ["END {print NR}"]
+      stdin: "one\ntwo\nthree\n"
+    expect:
+      stdout: "3\n"
+      stderr: ""
+      exit: 0
+  - name: Print number of fields per line with NF
+    input:
+      args: ["{print NF}"]
+      stdin: "a b c\nx y\nhello\n"
+    expect:
+      stdout: "3\n2\n1\n"
+      stderr: ""
+      exit: 0
+  - name: Deduplicate lines preserving order
+    input:
+      args: ["{if (!seen[$0]++) print}"]
+      stdin: "apple\nbanana\napple\ncherry\nbanana\n"
+    expect:
+      stdout: "apple\nbanana\ncherry\n"
+      stderr: ""
+      exit: 0
+  - name: Process file from cwd
+    input:
+      args: ["$2 >= 90 {print $1}", "scores.txt"]
+      cwd: "files"
+    expect:
+      stdout: "bob\ndave\n"
+      stderr: ""
+      exit: 0
+  - name: Built-in variable FILENAME is set when reading file
+    input:
+      args: ["FNR==1 {print FILENAME}", "scores.txt"]
+      cwd: "files"
+    expect:
+      stdout: "scores.txt\n"
+      stderr: ""
+      exit: 0

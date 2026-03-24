@@ -1,0 +1,13 @@
+prefix: "MISUSE"
+# BUG: paths_relative_to is set to "data", so stdout_file is resolved as
+# data/expected-cat.txt — but expected-cat.txt only exists next to *this* spec
+# file, not inside data/. This is a common mistake when using paths_relative_to.
+paths_relative_to: "data"
+specs:
+  - name: stdout_file at wrong location
+    input:
+      cmd: "echo"
+      args: ["hello world"]
+    expect:
+      stdout_file: "expected-cat.txt"
+      exit: 0

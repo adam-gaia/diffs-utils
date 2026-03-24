@@ -1,0 +1,67 @@
+prefix: "WC"
+input:
+  cmd: "wc"
+specs:
+  - name: Count lines in stdin with -l
+    input:
+      args: ["-l"]
+      stdin: "one\ntwo\nthree\n"
+    expect:
+      stdout: "3\n"
+      stderr: ""
+      exit: 0
+  - name: Count words in stdin with -w
+    input:
+      args: ["-w"]
+      stdin: "hello world foo\n"
+    expect:
+      stdout: "3\n"
+      stderr: ""
+      exit: 0
+  - name: Count bytes in stdin with -c
+    input:
+      args: ["-c"]
+      stdin: "hello\n"
+    expect:
+      stdout: "6\n"
+      stderr: ""
+      exit: 0
+  - name: Count lines in file
+    input:
+      args: ["-l", "words.txt"]
+      cwd: "files"
+    expect:
+      stdout: "3 words.txt\n"
+      stderr: ""
+      exit: 0
+  - name: Count words in file
+    input:
+      args: ["-w", "words.txt"]
+      cwd: "files"
+    expect:
+      stdout: "9 words.txt\n"
+      stderr: ""
+      exit: 0
+  - name: Default wc on file shows lines words bytes
+    input:
+      args: ["words.txt"]
+      cwd: "files"
+    expect:
+      stdout: " 3  9 43 words.txt\n"
+      stderr: ""
+      exit: 0
+  - name: wc on nonexistent file reports error
+    input:
+      args: ["ghost.txt"]
+    expect:
+      stdout: ""
+      stderr: "wc: ghost.txt: No such file or directory\n"
+      exit: 1
+  - name: Count chars with -m equals bytes for ASCII
+    input:
+      args: ["-m"]
+      stdin: "hello\n"
+    expect:
+      stdout: "6\n"
+      stderr: ""
+      exit: 0

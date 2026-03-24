@@ -1,0 +1,42 @@
+prefix: "PAT"
+specs:
+  - name: "[[..]] matches rest of line"
+    input:
+      cmd: "echo"
+      args: ["hello", "world"]
+    expect:
+      stdout: "hello [[..]]\n"
+      stderr: ""
+      exit: 0
+  - name: "[[...]] skips intermediate lines"
+    input:
+      cmd: "printf"
+      args: ["first\nmiddle\nlast\n"]
+    expect:
+      stdout: "first\n[[...]]\nlast\n"
+      stderr: ""
+      exit: 0
+  - name: "[[...]] at end matches remaining output"
+    input:
+      cmd: "printf"
+      args: ["start\nextra1\nextra2\n"]
+    expect:
+      stdout: "start\n[[...]]\n"
+      stderr: ""
+      exit: 0
+  - name: "[[CWD]] matches test working directory"
+    input:
+      cmd: "pwd"
+      cwd: "."
+    expect:
+      stdout: "[[CWD]]\n"
+      stderr: ""
+      exit: 0
+  - name: "[[HOME]] matches HOME env var"
+    input:
+      cmd: "printenv"
+      args: ["HOME"]
+    expect:
+      stdout: "[[HOME]]\n"
+      stderr: ""
+      exit: 0

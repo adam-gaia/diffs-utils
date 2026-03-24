@@ -1,25 +1,13 @@
-use anyhow::{Result, anyhow};
-use serde::Deserialize;
-use std::{
-    collections::HashMap,
-    fmt::Display,
-    fs,
-    path::{Path, PathBuf},
-    str::FromStr,
-};
-use winnow::{Parser, error::ContextError};
-use winnow::{ascii::newline, combinator::seq};
-use winnow::{
-    ascii::{dec_int, dec_uint},
-    combinator::{delimited, repeat},
-};
-use winnow::{
-    combinator::{alt, opt},
-    token::take_till,
-};
+use std::fmt::Display;
 
 #[derive(Debug, Eq, PartialEq)]
 pub struct ExitCode(i32);
+
+impl Display for ExitCode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.0)
+    }
+}
 
 impl ExitCode {
     pub const SUCCESS: Self = ExitCode(0);
@@ -35,16 +23,5 @@ impl From<i32> for ExitCode {
 impl Default for ExitCode {
     fn default() -> Self {
         Self(0)
-    }
-}
-
-fn exit_code(s: &mut &str) -> winnow::Result<ExitCode> {
-    dec_int.map(|code| ExitCode(code)).parse_next(s)
-}
-
-impl FromStr for ExitCode {
-    type Err = anyhow::Error;
-    fn from_str(s: &str) -> std::result::Result<Self, Self::Err> {
-        exit_code.parse(s).map_err(|e| anyhow!("{e}"))
     }
 }

@@ -1,0 +1,22 @@
+# TODO: report name
+
+## CAT
+- [PASS] CAT-001
+  Cat reads from stdin
+- [PASS] CAT-002
+  Cat multi-line stdin passes through unchanged
+- [PASS] CAT-003
+  Cat file in cwd
+- [PASS] CAT-004
+  Cat with -n numbers lines (stdout_file)
+- [PASS] CAT-005
+  Cat nonexistent file reports error
+- [PASS] CAT-006
+  Cat with -A shows end-of-line markers on stdin
+- [PASS] CAT-007
+  Cat empty stdin produces empty output
+Section summary: passed: 7, skipped: 0, failed: 0 (7 total)
+
+## Summary
+Passed: 7, Skipped: 0, Failed: 0 (7 total)
+
